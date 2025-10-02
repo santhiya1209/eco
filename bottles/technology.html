@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'ADAM Display';
+        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.logo img {
+    height: 60px; /* Adjust as needed */
+}
+
+/* Center menu styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #155FD0;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: grey;
+}
+
+.nav-links .active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Right-side icons styling */
+.navbar-right .icon-link {
+    font-size: 1.6rem;
+    color: #155FD0;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.navbar-right .icon-link:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    color: #007bff; /* Blue color for the cart icon */
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    .navbar-center {
+        display: none; /* Hide the main links */
+    }
+
+    .navbar-right {
+        display: none; /* Hide desktop icons */
+    }
+
+    .hamburger {
+        display: block; /* Show the hamburger icon */
+    }
+    
+    /* Make the mobile menu appear */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Adjust based on navbar height */
+        right: 0;
+        background-color: #f8f9fa;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in;
+    }
+
+    .nav-links.nav-active {
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .navbar-right-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        right: 20px;
+    }
+
+    .navbar-right-mobile .icon-link {
+        font-size: 20px;
+    }
+
+}
+.image-container {
+    position: relative;
+    padding:20px;
+    width: 100%; /* Ensures the container is full-width */
+}
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.image-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for readability */
+}
+.image-overlay h1 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+}
+
+.image-overlay p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+@media screen and (max-width: 768px) {
+    .image-overlay h1 {
+        font-size: 1.5rem;
+    }
+    .image-overlay p {
+        font-size: 1rem;
+    }
+}
+.two-column-container {
+    display: flex; /* Enables flexbox layout */
+    flex-direction: row; /* Arranges items in a row on large screens */
+    flex-wrap: wrap; /* Allows items to wrap to a new line if needed */
+    align-items: center; /* Vertically centers content */
+    max-width: 1400px;
+    margin: 0 auto; /* Centers the container */
+    padding: 20px;
+}
+
+.text-content {
+    flex: 1; /* Allows this content to grow and take up space */
+    padding: 20px;
+    min-width: 300px; /* Prevents the text from becoming too narrow */
+}
+
+.image-content {
+    flex: 1;
+    padding: 20px;
+    min-width: 300px; /* Prevents the image from becoming too narrow */
+}
+
+.image-content img {
+    max-width: 100%; /* Makes the image scale with the container */
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+h1{
+    
+    color:#155FD0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+}
+h2{
+    
+    color:#155FD0;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+p{
+    color:black;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .two-column-container {
+        flex-direction: column; /* Stacks items vertically on smaller screens */
+    }
+}
+.card-container {
+    width: 100%;
+    max-width: 1800px; /* Limits the container's width on large screens */
+    padding: 20px;
+    background-color: #ffffff;
+    margin: 0 auto;
+    box-sizing: border-box; /* Includes padding and border in the element's total width and height */
+    text-align: center; /* Centers the title and paragraph */
+}
+
+.card-title {
+    margin-top: 0;
+    color: #155FD0;
+}
+
+.card-image {
+    max-width: 100%; /* Ensures the image never exceeds the container's width */
+    height: auto; /* Maintains the image's aspect ratio */
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+.card-paragraph {
+    color: black;
+    line-height: 1.6;
+}
+.container-1 {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+      border: 1px solid #155FD0;
+    background-color: #fff;
+}
+
+.main-title {
+    text-align: center;
+    color: #155FD0;
+}
+
+.subtitles {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    padding: 0;
+    color: black;
+    font-weight: bold;
+    font-size: 1.6rem;
+    border: 1px solid #155FD0;
+}
+
+.subtitle-link {
+    text-decoration: none;
+    color: black;
+    padding: 10px 15px;
+    font-weight: bold;
+    transition: color 0.3s, border-bottom 0.3s;
+    text-align: center;
+}
+
+.subtitle-link:hover {
+    color: black;
+    background-color: #007bff;
+    border-bottom: 2px solid #007bff;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.content-title {
+    margin-top: 0;
+}
+
+.content-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block; /* Ensures image does not have extra space below it */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+
+    .subtitles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .subtitle-link {
+        border-bottom: 1px solid #eee;
+    }
+}
+.site-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 0; /* Adjusted padding for better spacing */
+    position: relative;
+    background-image: url('images/water.jpg'); /* Replace with your image */
+}
+
+/* Optional: Add an overlay for better text readability */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.site-footer * {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; /* Allows sections to wrap on smaller screens */
+    margin: 20px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    padding:20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #d1d1d1;
+}
+
+.footer-social {
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.social-icon {
+    display: inline-block;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background-color: #fff;
+    color: #000;
+    width:100vw;
+    margin:0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Company Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourstory.html">Our Story</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar-right">
+            <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i></a>
+            <a href="cart.html" class="icon-link cart-icon"  class="active"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+
+        <!-- Hamburger menu for mobile -->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- JavaScript to toggle the menu on mobile -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+    </script>
+
+
+ <div class="image-container">
+        <img src="images/image 21.png" alt="A descriptive alt text for your image" class="responsive-image">
+ </div>
+
+ <div class="two-column-container">
+        <div class="text-content">
+            <h1>Technology</h1>
+            <h2>Our Original Filter</h2>
+            <p>
+               Less than a millimeter in thickness, the filtration media is actiavted when 
+               exposed to water. Using electroadsorptive technology on a bed of microscopically pulverized carbon, the material attracts and retains negatively charged particles and a host 
+               of contaminants lurking in waters around the world.
+            </p>
+        </div>
+        <div class="image-content">
+            <img src="images/image 20.png" alt="Placeholder Image">
+        </div>
+    </div>
+
+     <div class="card-container">
+        <h1 class="card-title">Performance</h1>
+       
+        <p class="card-paragraph">
+           EPA and NSF approved lab tests show substantial retention of a variety of waterborne contaminants 
+           lurking in sources around the world.
+        </p>
+
+         <img src="images/image 22.png" alt="A responsive landscape image" class="card-image">
+    </div>
+
+     <div class="container-1">
+        <h1 class="main-title">Lear About Contaminants</h1>
+        <nav class="subtitles">
+            <a href="#" class="subtitle-link" data-content="Lead">Lead</a>
+            <a href="#" class="subtitle-link" data-content="giardia">Giardia</a>
+            <a href="#" class="subtitle-link" data-content="crypto">Cryptosporidium</a>
+            <a href="#" class="subtitle-link" data-content="chlorine">Chlorine</a>
+            <a href="#" class="subtitle-link" data-content="micro">MicroPlastics</a>
+            <a href="#" class="subtitle-link" data-content="coli">Escherichia Coli</a>
+            <a href="#" class="subtitle-link" data-content="bisphenol">Bisphenol A (BPA)</a>
+        </nav>
+        <div class="content-wrapper">
+            <div class="text-content">
+                <h2 class="content-title"></h2>
+                <p class="content-paragraph"></p>
+            </div>
+            <div class="image-content">
+                <img src="" alt="Click a subtitle" class="content-image">
+            </div>
+        </div>
+    </div>
+
+      <div class="container3">
+        <img src="images/t1.png" alt="A descriptive alt text for your image" class="responsive-image">
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="ourstory.html">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-list">
+                    <li><a href="shop.html">Water Bottlesr</a></li> 
+                    <li><a href="shop.html">Accessories</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Account</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Tracking Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Refund & Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+
+       
+    </footer>
+     <div class="footer-bottom">
+            <p>&copy; 2025 Ec Filter Bottles. All Rights Reserved.</p>
+        </div>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const subtitleLinks = document.querySelectorAll('.subtitle-link');
+    const contentTitle = document.querySelector('.content-title');
+    const contentParagraph = document.querySelector('.content-paragraph');
+    const contentImage = document.querySelector('.content-image');
+
+    const contentData = {
+        Lead: {
+            title: 'Lead',
+            paragraph: 'The most common sourced of lead in drinking water are lead pipes,faucets, and plumbing fixtures. Certain pipes that carry drinking water from the water source to the home may contain lead. Household Plumbing fixtures, welding solder, and pipe fittings made prior to 1986 may also contain lead. ',
+            image: 'images/image 23.png',
+        },
+        giardia: {
+            title: 'Giardia',
+            paragraph: 'Giardia is a tiny parasite that causes a diarrheal disease. It is found in water and soil and on surfaces that have been contaminated with feces from an infected person or animal.',
+            image: 'images/image 24.png',
+        },
+        crypto: {
+            title: 'Cryptosporidium (Crypto)',
+            paragraph: 'Cryptosporidium is another parasite that causes the diarrheal disease cryptosporidiosis. It is a major cause of waterborne illness and is highly resistant to chlorine disinfection.',
+            image: 'images/image 25.png',
+        },
+        chlorine: {
+            title: 'Chlorine',
+            paragraph: 'Chlorine is used to disinfect water and kill harmful bacteria and viruses. While effective, it can create disinfection byproducts and may not kill all parasites, like Crypto.',
+            image: 'images/image 26.png',
+        },
+        micro: {
+            title: 'Microorganisms',
+            paragraph: 'This refers to a broad range of tiny living organisms, including bacteria, viruses, and parasites, that can contaminate drinking water and cause illness.',
+            image: 'images/image 27.png',
+        },
+        coli: {
+            title: 'E. Coli',
+            paragraph: 'Escherichia coli (E. coli) is a bacterium commonly found in the intestines of humans and animals. Most strains are harmless, but some can cause severe food poisoning.',
+             image: 'images/image 28.png',
+        },
+        bisphenol: {
+            title: 'Bisphenol A (BPA)',
+            paragraph: 'BPA is an industrial chemical used to make certain plastics and resins. It can leach into food and beverages from containers, and there are concerns about its health effects.',
+           image: 'images/image 29.png',
+        }
+    };
+
+    subtitleLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const contentKey = e.target.dataset.content;
+            const data = contentData[contentKey];
+
+            if (data) {
+                contentTitle.textContent = data.title;
+                contentParagraph.textContent = data.paragraph;
+                contentImage.src = data.image;
+                contentImage.alt = data.title;
+            }
+        });
+    });
+});
+    </script>
+
+</body>
+</html>

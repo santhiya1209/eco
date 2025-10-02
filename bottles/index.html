@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'ADAM Display';
+        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.logo img {
+    height: 60px; /* Adjust as needed */
+}
+
+/* Center menu styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #155FD0;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: grey;
+}
+
+.nav-links .active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Right-side icons styling */
+.navbar-right .icon-link {
+    font-size: 1.6rem;
+    color: #155FD0;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.navbar-right .icon-link:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    color: #007bff; /* Blue color for the cart icon */
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    .navbar-center {
+        display: none; /* Hide the main links */
+    }
+
+    .navbar-right {
+        display: none; /* Hide desktop icons */
+    }
+
+    .hamburger {
+        display: block; /* Show the hamburger icon */
+    }
+    
+    /* Make the mobile menu appear */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Adjust based on navbar height */
+        right: 0;
+        background-color: #f8f9fa;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in;
+    }
+
+    .nav-links.nav-active {
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .navbar-right-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        right: 20px;
+    }
+
+    .navbar-right-mobile .icon-link {
+        font-size: 20px;
+    }
+
+}
+.image-container {
+  width: 100%; /* Responsive width */
+  max-width: 1800px; /* Maximum size for large screens */
+  overflow: hidden;
+  height: 500px;
+  position: relative;
+  
+}
+
+.image-slider {
+  display: flex;
+  width: 400%; /* Four images, each taking 100% of the container */
+  animation: slide 20s infinite; /* 2-second animation, repeats infinitely */
+}
+
+.image-slider img {
+  width: 25%; /* Each image takes up 25% of the slider's width */
+  height: auto;
+  display: block;
+}
+
+@keyframes slide {
+  0%, 100% {
+    transform: translateX(0); /* Start and end at the first image */
+  }
+  25% {
+    transform: translateX(-25%); /* Show the second image */
+  }
+  50% {
+    transform: translateX(-50%); /* Show the third image */
+  }
+  75% {
+    transform: translateX(-75%); /* Show the fourth image */
+  }
+}
+.container {
+    display: flex;
+    max-width: 1800px;
+    margin: 20px;
+    margin:0 auto;
+    overflow: hidden;
+}
+
+.left-panel, .right-panel {
+    flex: 1; /* Both panels take up equal space */
+    padding: 20px;
+}
+
+/* Image gallery for the left panel */
+.image-gallery {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.gallery-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; /* Smooth fade transition */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gallery-img.active {
+    opacity: 1;
+}
+
+/* Static image for the right panel */
+.static-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack panels vertically on smaller screens */
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+        padding: 10px;
+    }
+}
+.main-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to stack on smaller screens */
+    width: 100%;
+    max-width: 1800px; /* Limits the max width on very large screens */
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px; /* Adds a general rounded corner to the whole container */
+}
+
+.left-side {
+    flex: 1; /* Takes up equal space in the container */
+    background-color: #155FD0; /* Your desired blue background color */
+    padding: 2rem;
+    color: white;
+    margin:20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center; /* Vertically centers the content */
+    position: relative;
+    z-index: 1;
+}
+
+.left-side .content-box {
+    position: relative;
+    z-index: 2; /* Ensures content is above the curve pseudo-element */
+}
+
+/* Create the right-curved shape on the left panel */
+.left-side::after {
+    content: '';
+    position: absolute;
+    right: -50px; /* Pulls the pseudo-element outside the container */
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    background-color: #155FD0; /* Same blue color as the left panel */
+    border-radius: 0 50% 50% 0; /* Creates the right curve effect */
+    z-index: 1;
+}
+
+.right-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+}
+
+.responsive-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column; /* Stack panels vertically on small screens */
+    }
+
+    .left-side::after {
+        display: none; /* Hide the curve on mobile for a cleaner look */
+    }
+}
+/* Main container styles */
+.image-container {
+    position: relative;
+    padding:20px;
+    width: 100%; /* Ensures the container is full-width */
+}
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.image-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for readability */
+}
+.image-overlay h1 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+}
+
+.image-overlay p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+@media screen and (max-width: 768px) {
+    .image-overlay h1 {
+        font-size: 1.5rem;
+    }
+    .image-overlay p {
+        font-size: 1rem;
+    }
+}
+/* General container setup */
+.flex-container {
+    display: flex; /* Makes the container a flexbox */
+    flex-direction: row; /* Stacks items horizontally on large screens */
+    flex-wrap: wrap; /* Allows items to wrap to a new line */
+    align-items: center; /* Aligns items vertically in the center */
+    padding: 20px;
+    margin:0 auto;
+    margin:20px;
+    width:100%;
+    gap: 20px; /* Adds space between the columns */
+}
+
+/* Styles for the left content (unordered list) */
+.content-left {
+    flex: 1; 
+    min-width: 500px; 
+    height: 700px;
+    margin:0 auto;
+    line-height: 2;
+    font-size: 1.4rem;
+    background-color: #155FD0;
+    color:white;
+}
+
+/* Styles for the right content (image) */
+.content-right {
+    flex: 1; /* Allows the content to grow and shrink */
+    min-width: 300px; /* Prevents shrinking too much before wrapping */
+}
+
+/* Styles for the image itself */
+.content-right img {
+    max-width: 100%; /* Ensures the image is responsive */
+    height: auto; /* Maintains the image's aspect ratio */
+    display: block;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .flex-container {
+        flex-direction: column; /* Stacks items vertically on small screens */
+    }
+}
+/* Container for the overall layout */
+.container-3 {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Flexbox layout for medium and large screens */
+@media (min-width: 768px) {
+    .container-3 {
+        flex-direction: row; /* Arranges children side-by-side */
+    }
+}
+
+/* Left side with the large image */
+.left-side {
+    flex: 2; /* Takes up 2/3 of the space on larger screens */
+    padding: 10px;
+}
+
+.large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+/* Right side with the animated image grid */
+.right-side {
+    flex: 1; /* Takes up 1/3 of the space on larger screens */
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on mobile */
+    gap: 10px;
+    width: 100%;
+}
+
+/* Adjust grid for tablets and larger screens */
+@media (min-width: 768px) {
+    .image-grid {
+        grid-template-columns: 1fr; /* Retains single column layout vertically next to the large image */
+    }
+}
+
+/* Adjust grid for a row of images on very large screens (optional) */
+@media (min-width: 1024px) {
+    .image-grid {
+        grid-template-columns: 1fr 1fr; /* 2 columns on extra large screens if preferred */
+    }
+}
+
+.image-wrapper {
+    overflow: hidden;
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+}
+
+.small-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease-in-out; /* Animation transition */
+}
+
+/* Animation on hover for the small images */
+.image-wrapper:hover .small-image {
+    transform: scale(1.1) rotate(5deg); /* Zoom and rotate effect */
+}
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1600px;
+    height: 600px;
+   
+    overflow: hidden;
+    background-color: white;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+    min-width: 300px; /* Adjust minimum width for smaller screens */
+}
+
+.left-panel {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.static-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Image animation and stacking */
+.right-panel {
+    position: relative;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Hide images outside the panel */
+}
+
+.animated-image-stack {
+    position: relative;
+    width: 100%;
+    height: 50%;
+}
+
+.animated-image {
+    width: 100%;
+    height: 500px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    border-radius: 8px;
+    animation: image-fade 12s infinite; /* 4s per image x 3 images */
+}
+
+/* Delay the animation for each image */
+.animated-image:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.animated-image:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.animated-image:nth-child(3) {
+    animation-delay: 8s;
+}
+
+/* Keyframes for the animation */
+@keyframes image-fade {
+    0%, 100% { opacity: 0; }
+    8%, 33% { opacity: 1; }
+    41%, 92% { opacity: 0; }
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}
+.site-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 0; /* Adjusted padding for better spacing */
+    position: relative;
+    background-image: url('images/water.jpg'); /* Replace with your image */
+}
+
+/* Optional: Add an overlay for better text readability */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.site-footer * {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; /* Allows sections to wrap on smaller screens */
+    margin: 20px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    padding:20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #d1d1d1;
+}
+
+.footer-social {
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.social-icon {
+    display: inline-block;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background-color: #fff;
+    color: #000;
+    width:100vw;
+    margin:0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Company Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="ourstory.html">Our Story</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar-right">
+            <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i></a>
+            <a href="cart.html" class="icon-link cart-icon"  class="active"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+
+        <!-- Hamburger menu for mobile -->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- JavaScript to toggle the menu on mobile -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+    </script>
+
+
+   <div class="image-container">
+  <div class="image-slider">
+    <img src="images/image 4.png" alt="Image 1">
+    <img src="images/image 4 (1).png" alt="Image 2">
+    <img src="images/image 4 (2).png" alt="Image 3">
+    <img src="images/image 4 (3).png" alt="Image 4">
+  </div>
+</div>
+
+  <div class="container">
+       
+        <div class="left-panel">
+            <div class="image-gallery">
+                <img src="images/Property 1=image 8.png" alt="Animated image 1" class="gallery-img active">
+                <img src="images/Property 1=image 9.png" alt="Animated image 2" class="gallery-img">
+                <img src="images/Property 1=image 6.png" alt="Animated image 3" class="gallery-img">
+                <img src="images/Property 1=image 7.png" alt="Animated image 4" class="gallery-img">
+                <img src="images/Property 1=image 5.png" alt="Animated image 4" class="gallery-img">
+            </div>
+        </div>
+
+       
+        <div class="right-panel">
+            <img src="images/Frame 3.png" alt="Static image" class="static-img">
+        </div>
+    </div>
+
+
+    <div class="main-container">
+    <div class="left-side">
+        <div class="content-box">
+            <p>Most water filter bottles miss viruses. Ours doesn't Whether you're hiking, camping, or traveling abroad, you need a water filtration bottle you can count on.</p>
+            <p>Contaminated water can carry viruses like Hepatitis A - and most filtered water bottles dont remove viruses.    
+            </p>
+    
+        <p>Made from sugarcane bioplastic, Its the most eco-friendly water purified bottle available and trusted by 500,000+ adventures worldwide.</p>
+        </div>
+    </div>
+    <div class="right-side">
+        <img src="images/bottles 1.png" alt="Responsive Image" class="responsive-image">
+    </div>
+</div>
+
+<div class="image-container">
+        <img src="images/home.png" alt="A descriptive alt text for your image" class="responsive-image">
+ </div>
+
+
+ <div class="flex-container">
+        <div class="content-left">
+            <ul>
+                <li>Better protection for you. Better protection for your environment. Water Bottle filters viruses.</li>
+                <li>Buyer beware: "filtered" doesn't always mean safe. Most filter water bottles and use basic filters that can't eliminate dangerous viruses like Hepatitis A, leaving you at risk.</li>
+                <li>Ec Filter Bottle water filtration bottles use triple filtration technology.</li>
+                <li>The Filter water bottles combines three nano-filtration methods, including electropositive filtration, to capture even the smallest contaminants down to viruses as tiny as 0.03 microns.</li>
+                <li>Ec Filter bottle is the most eco-friendly bottle available.</li>
+                <li>Crafted from durable, machine-washable sugarcane bioplastic (plstic from plants), our water purifier bottles are built to last. Each filter replaces 400 single-use plastic bottles, protection both you and the planet.</li>
+            </ul>
+        </div>
+        <div class="content-right">
+            <img src="images/h1.png" alt="A descriptive image">
+        </div>
+    </div>
+
+     <div class="container">
+        <div class="left-panel">
+        <a href="shop.html"><img src="images/h2.png" alt="Static Image" class="static-image"></a>   
+        </div>
+        <div class="right-panel">
+            <div class="animated-image-stack">
+                <img src="images/hh1.png" alt="Image 1" class="animated-image">
+                <img src="images/hh2.png" alt="Image 2" class="animated-image">
+                <img src="images/hh3.png" alt="Image 3" class="animated-image">
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+  <div class="image-slider">
+    <img src="images/r1.png" alt="Image 1">
+    <img src="images/r2.png" alt="Image 2">
+    <img src="images/r3.png" alt="Image 3">
+  </div>
+</div>
+
+ <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="sh">Shop</a></li>
+                    <li><a href="ourstory.html">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-list">
+                    <li><a href="shop.html">Water Bottlesr</a></li> 
+                    <li><a href="shop.html">Accessories</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Account</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Tracking Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Refund & Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+
+       
+    </footer>
+     <div class="footer-bottom">
+            <p>&copy; 2025 Ec Filter Bottles. All Rights Reserved.</p>
+        </div>
+        <script src="js/script.js"></script>
+
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const images = document.querySelectorAll('.gallery-img');
+    let currentIndex = 0;
+
+    function changeImage() {
+        // Remove 'active' class from all images
+        images.forEach(img => img.classList.remove('active'));
+
+        // Add 'active' class to the next image
+        images[currentIndex].classList.add('active');
+
+        // Update index to show the next image, looping back to the start
+        currentIndex = (currentIndex + 1) % images.length;
+    }
+
+    // Set the first image to be active initially
+    images[currentIndex].classList.add('active');
+
+    // Change image every 3 seconds (3000 milliseconds)
+    setInterval(changeImage, 3000);
+});
+    </script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

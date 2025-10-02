@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'ADAM Display';
+        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.logo img {
+    height: 60px; /* Adjust as needed */
+}
+
+/* Center menu styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #155FD0;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: grey;
+}
+
+.nav-links .active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Right-side icons styling */
+.navbar-right .icon-link {
+    font-size: 1.6rem;
+    color: #155FD0;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.navbar-right .icon-link:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    color: #007bff; /* Blue color for the cart icon */
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    .navbar-center {
+        display: none; /* Hide the main links */
+    }
+
+    .navbar-right {
+        display: none; /* Hide desktop icons */
+    }
+
+    .hamburger {
+        display: block; /* Show the hamburger icon */
+    }
+    
+    /* Make the mobile menu appear */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Adjust based on navbar height */
+        right: 0;
+        background-color: #f8f9fa;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in;
+    }
+
+    .nav-links.nav-active {
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .navbar-right-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        right: 20px;
+    }
+
+    .navbar-right-mobile .icon-link {
+        font-size: 20px;
+    }
+
+}
+.product-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Horizontal arrangement with Flexbox */
+.product-main-content {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    gap: 20px;
+    align-items: center; /* Aligns items vertically in the center */
+}
+
+.product-image-box {
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+.product-image-box img {
+    width: 150px;
+    height: auto;
+    border-radius: 4px;
+}
+
+.product-details {
+    flex-grow: 1; /* Allows details to take up remaining space */
+    min-width: 250px; /* Prevents details from getting too narrow */
+}
+
+.product-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-decoration: underline;
+}
+
+.product-info-grid {
+    display: flex;
+    justify-content: space-between; /* Spreads items evenly */
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.info-group {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    flex-grow: 1;
+    min-width: 80px;
+}
+
+.label {
+    font-size: 1.4rem;
+    color: #555;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.value {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.quantity-box {
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+.quantity-box input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+}
+
+.full-width-image-container {
+    width: 100%;
+}
+
+.full-width-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+    .product-main-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .product-details {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .product-image-box img {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .product-info-grid {
+        justify-content: center;
+    }
+}
+.site-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 0; /* Adjusted padding for better spacing */
+    position: relative;
+    background-image: url('images/water.jpg'); /* Replace with your image */
+}
+
+/* Optional: Add an overlay for better text readability */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.site-footer * {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; /* Allows sections to wrap on smaller screens */
+    margin: 20px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    padding:20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #d1d1d1;
+}
+
+.footer-social {
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.social-icon {
+    display: inline-block;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background-color: #fff;
+    color: #000;
+    width:100vw;
+    margin:0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Company Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar-right">
+            <a href="#" class="icon-link"><i class="fas fa-user-circle"></i></a>
+            <a href="#" class="icon-link cart-icon"  class="active"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+
+        <!-- Hamburger menu for mobile -->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- JavaScript to toggle the menu on mobile -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+    </script>
+
+     <div class="product-container">
+        <div class="product-main-content">
+            <div class="product-image-box">
+                <!-- Replace with your actual image path -->
+                <img src="images/w1.png" alt="Item Image">
+            </div>
+            
+            <div class="product-details">
+                
+                <div class="product-info-grid">
+                    <div class="info-group">
+                        <span class="label">Price</span>
+                        <span class="value">Rs. 4800</span>
+                    </div>
+                    
+                    <div class="info-group">
+                        <span class="label">Quantity</span>
+                        <div class="quantity-box">
+                            <input type="number" value="1" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="info-group">
+                        <span class="label">Total</span>
+                        <span class="value">Rs. 4800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="divider">
+        
+        <div class="full-width-image-container">
+          
+        <a href="checkout.html"><img src="images/ch1.png" alt="Full Width Ad"></a>  
+        </div>
+    </div>
+     <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Water Bottlesr</a></li> 
+                    <li><a href="#">Accessories</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Cart</a></li>
+                    <li><a href="#">Tracking Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Refund & Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+
+       
+    </footer>
+     <div class="footer-bottom">
+            <p>&copy; 2025 Ec Filter Bottles. All Rights Reserved.</p>
+        </div>
+        <script src="js/script.js"></script>
+        </body>
+        </html>

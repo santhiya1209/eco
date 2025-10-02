@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'ADAM Display';
+        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.logo img {
+    height: 60px; /* Adjust as needed */
+}
+
+/* Center menu styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #155FD0;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: grey;
+}
+
+.nav-links .active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Right-side icons styling */
+.navbar-right .icon-link {
+    font-size: 1.6rem;
+    color: #155FD0;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.navbar-right .icon-link:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    color: #007bff; /* Blue color for the cart icon */
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    .navbar-center {
+        display: none; /* Hide the main links */
+    }
+
+    .navbar-right {
+        display: none; /* Hide desktop icons */
+    }
+
+    .hamburger {
+        display: block; /* Show the hamburger icon */
+    }
+    
+    /* Make the mobile menu appear */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Adjust based on navbar height */
+        right: 0;
+        background-color: #f8f9fa;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in;
+    }
+
+    .nav-links.nav-active {
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .navbar-right-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        right: 20px;
+    }
+
+    .navbar-right-mobile .icon-link {
+        font-size: 20px;
+    }
+
+}
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1600px;
+    height: 600px;
+   
+    overflow: hidden;
+    background-color: white;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+    min-width: 300px; /* Adjust minimum width for smaller screens */
+}
+
+.left-panel {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.static-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Image animation and stacking */
+.right-panel {
+    position: relative;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Hide images outside the panel */
+}
+
+.animated-image-stack {
+    position: relative;
+    width: 100%;
+    height: 50%;
+}
+
+.animated-image {
+    width: 100%;
+    height: 500px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    border-radius: 8px;
+    animation: image-fade 12s infinite; /* 4s per image x 3 images */
+}
+
+/* Delay the animation for each image */
+.animated-image:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.animated-image:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.animated-image:nth-child(3) {
+    animation-delay: 8s;
+}
+
+/* Keyframes for the animation */
+@keyframes image-fade {
+    0%, 100% { opacity: 0; }
+    8%, 33% { opacity: 1; }
+    41%, 92% { opacity: 0; }
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}
+/* Container for the menu */
+.container-1 {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: #ffffff;
+   
+}
+
+/* Menu links */
+.menu {
+    display: flex;
+    gap: 50px; /* Adjust gap for spacing */
+}
+
+.menu-link {
+    text-decoration: none;
+    color: black;
+    font-size: 32px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.menu-link.active {
+    color: black;
+    background-color: #007bff;
+}
+
+.menu-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #007bff;
+}
+
+/* Product grid layout */
+.product-grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* Product card styling */
+.product-card {
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.product-card h3 {
+    margin: 10px 0 5px;
+    color:black;
+    font-size: 1.4em;
+
+}
+
+.product-card p {
+    color: black;
+    font-weight: bold;
+     font-size: 1.4em;
+    margin: 0 0 10px;
+}
+
+/* Star rating styling */
+.stars {
+    color: gold;
+     font-size: 1.4em;
+      font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Add to cart button */
+.add-to-cart {
+    background-color: #155FD0;
+     font-weight: bold;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+     font-size: 1.4em;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.add-to-cart:hover {
+    background-color: #218838;
+}
+
+/* Utility classes for toggling content */
+.hidden {
+    display: none;
+}
+
+.active {
+    display: grid;
+}
+
+/* Responsive design using media queries */
+@media (max-width: 768px) {
+    .product-grid-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid-container {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+    }
+    .menu {
+        gap: 20px;
+    }
+}
+.site-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 0; /* Adjusted padding for better spacing */
+    position: relative;
+    background-image: url('images/water.jpg'); /* Replace with your image */
+}
+
+/* Optional: Add an overlay for better text readability */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.site-footer * {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; /* Allows sections to wrap on smaller screens */
+    margin: 20px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    padding:20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #d1d1d1;
+}
+
+.footer-social {
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.social-icon {
+    display: inline-block;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background-color: #fff;
+    color: #000;
+    width:100vw;
+    margin:0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Company Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourstory.html">Our Story</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="shop.html"   class="active">Shop</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar-right">
+            <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i></a>
+            <a href="cart.html" class="icon-link cart-icon"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+
+        <!-- Hamburger menu for mobile -->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- JavaScript to toggle the menu on mobile -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+    </script>
+
+     <div class="container">
+        <div class="left-panel">
+            <img src="images/s1.png" alt="Static Image" class="static-image">
+        </div>
+        <div class="right-panel">
+            <div class="animated-image-stack">
+                <img src="images/hh1.png" alt="Image 1" class="animated-image">
+                <img src="images/hh2.png" alt="Image 2" class="animated-image">
+                <img src="images/hh3.png" alt="Image 3" class="animated-image">
+            </div>
+        </div>
+    </div>
+
+      <div class="container-1">
+        <div class="menu">
+            <a href="#" id="water-bottles-link" class="menu-link active">Water Bottles</a>
+            <a href="#" id="accessories-link" class="menu-link">Accessories</a>
+        </div>
+    </div>
+
+    <div id="water-bottles-content" class="product-grid-container active">
+        <!-- Water bottles content will be dynamically inserted here -->
+    </div>
+
+    <div id="accessories-content" class="product-grid-container hidden">
+        <!-- Accessories content will be dynamically inserted here -->
+    </div>
+
+     <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="ourstory.html">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-list">
+                    <li><a href="shop.html">Water Bottlesr</a></li> 
+                    <li><a href="shop.html">Accessories</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Account</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Tracking Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Refund & Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+
+       
+    </footer>
+     <div class="footer-bottom">
+            <p>&copy; 2025 Ec Filter Bottles. All Rights Reserved.</p>
+        </div>
+        <script src="js/script.js"></script>
+
+    <script>
+        // Sample data for products
+const waterBottles = [
+    { image: 'images/w1.png', title: 'Large Water Purified Bottle (25oz/75cl)', subtitle: 'Rs. 4800/-', rating: 5 },
+    { image: 'images/w2.png', title: 'Large Water Purified Bottle (25oz/75cl) - Family Value Bundle', subtitle: 'Rs. 15900/-', rating: 5 },
+    { image: 'images/w3.png', title: 'Large Water Purified Bottle (25oz/75cl) - couple Value Bundle', subtitle: 'Rs. 7800/-', rating: 5 },
+    { image: 'images/w4.png', title: 'Small water purifier Bottle - (18.5 fl oz/55cl)', subtitle: 'Rs. 3900/-', rating: 5 },
+    { image: 'images/w5.png', title: 'Small water purifier Bottle - (18.5 fl oz/55cl) - Couples Value Bundle', subtitle: 'Rs. 7800/-', rating: 5 },
+    { image: 'images/w6.png', title: 'Small water purifier Bottle - (18.5 fl oz/55cl) - Family Value Bundle', subtitle: 'Rs. 15900/-', rating: 5 },
+    { image: 'images/w7.png', title: 'OKO Original Filtration Bottle', subtitle: 'Rs. 3500/-', rating: 5 },
+    { image: 'images/w8.png', title: 'OKO Original Filtration Bottle', subtitle: 'Rs. 3500/-', rating: 5 },
+    { image: 'images/w9.png', title: 'OKO Original Filtration Bottle', subtitle: 'Rs. 3500/-', rating: 5 },
+    { image: 'images/w10.png', title: '24oz GeoPress Purifier Covert', subtitle: 'Rs.3650/-', rating: 5 },
+    { image: 'images/w11.png', title: '24oz GeoPress Purifier Covert', subtitle: 'Rs.3650/-', rating: 5 },
+    { image: 'images/w12.png', title: '24oz GeoPress Purifier Covert', subtitle: 'Rs.3650/-', rating: 5 }
+];
+
+const accessories = [
+    { image: 'images/ac1.png', title: 'Replacement Filter Twin Pack. For all water-to-go Bottles.', subtitle: 'Rs.4200/-', rating: 5 },
+    { image: 'images/ac2.png', title: 'Replacement Filter Single Pack. For all water-to-go Bottle', subtitle: 'Rs.2100/-', rating: 5 },
+    { image: 'images/ac3.png', title: 'Black Click Lid. Fits all water-to-go bottles', subtitle: 'Rs. 880/-', rating: 5 },
+    { image: 'images/ac4.png', title: 'GeoPress Purifier Cartridge', subtitle: 'Rs. 2500/-', rating: 5 },
+    { image: 'images/ac5.png', title: 'GeoPress Purifier Cartridge', subtitle: 'Rs. 2500/-', rating: 5 },
+    { image: 'images/ac6.png', title: 'GeoPress One-way Drink Mix Valve', subtitle: 'Rs. 600/-', rating: 5 },
+    { image: 'images/ac7.png', title: 'Mission Bottle Sling for Filter Bottles', subtitle: 'Rs. 3700/-', rating: 5 },
+    { image: 'images/ac8.png', title: 'Mission Bottle Sling for Filter Bottles', subtitle: 'Rs. 3700/-', rating: 5 },
+    { image: 'images/ac9.png', title: 'Mission Bottle Sling for Filter Bottles', subtitle: 'Rs. 3700/-', rating: 5 }
+];
+
+function createStarRating(rating) {
+    return '&#9733;'.repeat(rating);
+}
+
+function createProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+        <img src="${product.image}" alt="${product.title}">
+        <h3>${product.title}</h3>
+        <p>${product.subtitle}</p>
+        <div class="stars">${createStarRating(product.rating)}</div>
+      <a href="addtocart.html"><button class="add-to-cart">Add to Cart</button></a>
+    `;
+    return card;
+}
+
+function renderProducts(elementId, products) {
+    const container = document.getElementById(elementId);
+    container.innerHTML = '';
+    products.forEach(product => {
+        container.appendChild(createProductCard(product));
+    });
+}
+
+function toggleContent(showId, hideId, activeLink, inactiveLink) {
+    document.getElementById(showId).classList.remove('hidden');
+    document.getElementById(showId).classList.add('active');
+    document.getElementById(hideId).classList.remove('active');
+    document.getElementById(hideId).classList.add('hidden');
+    
+    activeLink.classList.add('active');
+    inactiveLink.classList.remove('active');
+}
+
+// Initial render and event listeners
+document.addEventListener('DOMContentLoaded', () => {
+    const waterBottlesLink = document.getElementById('water-bottles-link');
+    const accessoriesLink = document.getElementById('accessories-link');
+    const waterBottlesContent = document.getElementById('water-bottles-content');
+    const accessoriesContent = document.getElementById('accessories-content');
+
+    renderProducts('water-bottles-content', waterBottles);
+    renderProducts('accessories-content', accessories);
+    
+    // Initially show water bottles content
+    waterBottlesContent.classList.add('active');
+    waterBottlesContent.classList.remove('hidden');
+    accessoriesContent.classList.add('hidden');
+    accessoriesContent.classList.remove('active');
+
+    waterBottlesLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleContent('water-bottles-content', 'accessories-content', waterBottlesLink, accessoriesLink);
+    });
+
+    accessoriesLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleContent('accessories-content', 'water-bottles-content', accessoriesLink, waterBottlesLink);
+    });
+});
+    </script>
+</body>
+</html>

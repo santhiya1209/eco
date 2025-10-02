@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'ADAM Display', sans-serif;
+        }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.logo img {
+    height: 60px; /* Adjust as needed */
+}
+
+/* Center menu styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #155FD0;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: grey;
+}
+
+.nav-links .active {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Right-side icons styling */
+.navbar-right .icon-link {
+    font-size: 1.6rem;
+    color: #155FD0;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.navbar-right .icon-link:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    color: #007bff; /* Blue color for the cart icon */
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    .navbar-center {
+        display: none; /* Hide the main links */
+    }
+
+    .navbar-right {
+        display: none; /* Hide desktop icons */
+    }
+
+    .hamburger {
+        display: block; /* Show the hamburger icon */
+    }
+    
+    /* Make the mobile menu appear */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Adjust based on navbar height */
+        right: 0;
+        background-color: #f8f9fa;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in;
+    }
+
+    .nav-links.nav-active {
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .navbar-right-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: absolute;
+        right: 20px;
+    }
+
+    .navbar-right-mobile .icon-link {
+        font-size: 20px;
+    }
+
+}
+.image-container {
+    position: relative;
+    width: 100%; /* Ensures the container is full-width */
+}
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.image-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for readability */
+}
+.image-overlay h1 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+}
+
+.image-overlay p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+@media screen and (max-width: 768px) {
+    .image-overlay h1 {
+        font-size: 1.5rem;
+    }
+    .image-overlay p {
+        font-size: 1rem;
+    }
+}
+/* Styles for the main container */
+.container {
+    display: flex;
+    flex-direction: row; /* Default layout is side-by-side */
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures image corners are rounded with the container */
+}
+
+/* Styles for the text content area */
+.text-content {
+    padding: 40px;
+    flex: 1; /* Allows the text content to grow */
+    text-align: center; /* Center-align text within its column */
+}
+
+/* Styles for the title */
+.text-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 0.5em;
+    color: #155FD0;
+}
+
+/* Styles for the paragraph */
+.text-content p {
+    font-size: 1.4em;
+    line-height: 1.6;
+    color: black;
+    font-weight: bold;
+}
+
+/* Styles for the customer service link */
+.customer-service-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    color: #155FD0;
+     font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+     font-size: 1.4em;
+    transition: background-color 0.3s ease;
+}
+
+.customer-service-link:hover {
+    background-color: #0056b3;
+}
+
+/* Styles for the image content area */
+.image-content {
+    flex: 1; /* Allows the image content to grow */
+}
+
+/* Styles for the image */
+.image-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Media query for responsive behavior */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stacks the content vertically on smaller screens */
+    }
+
+    .text-content {
+        padding: 30px;
+    }
+}
+/* Main container for the form */
+.container-2 {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 800px;
+    margin:0 auto;
+    text-align: center;
+}
+
+/* Centered title styling */
+.title {
+    text-align: center;
+    color: #155FD0;
+    margin-bottom: 25px;
+}
+
+/* Form field styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: black;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid black;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Centered submit button container */
+.submit-container {
+    text-align: center;
+}
+
+.submit-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Modal (Popup) styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #007bff;
+    margin: 15% auto;
+    padding: 30px;
+    color:white;
+    border: 1px solid #888;
+    width: 80%;
+    font-size: 1.6rem;
+    max-width: 400px;
+    text-align: center;
+    border-radius: 8px;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .container-2 {
+        padding: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+}
+.site-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 0; /* Adjusted padding for better spacing */
+    position: relative;
+    background-image: url('images/water.jpg'); /* Replace with your image */
+}
+
+/* Optional: Add an overlay for better text readability */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.site-footer * {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1 1 200px; /* Allows sections to wrap on smaller screens */
+    margin: 20px;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    padding:20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: #d1d1d1;
+}
+
+.footer-social {
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+.social-icon {
+    display: inline-block;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background-color: #fff;
+    color: #000;
+    width:100vw;
+    margin:0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+ </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Company Logo">
+            </a>
+        </div>
+
+        <div class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourstory.html">Our Story</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar-right">
+            <a href="login.html" class="icon-link"><i class="fas fa-user-circle"></i></a>
+            <a href="cart.html" class="icon-link cart-icon"  class="active"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+
+        <!-- Hamburger menu for mobile -->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- JavaScript to toggle the menu on mobile -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+    </script>
+
+
+ <div class="image-container">
+        <img src="images/c1.png" alt="A descriptive alt text for your image" class="responsive-image">
+ </div>
+
+  <div class="container">
+        <div class="text-content">
+            <h1>Get in Touch</h1>
+            <p>No Matter what your query, We'd be happy to help in any way we can! 
+               To get in contact with Ec Filter Bottles please use the contact form 
+               on this page.or Contact Us on Below Email Id.
+            </p>
+             <a href="#" class="customer-service-link">CustomerService@ecfilterbottlescom</a>
+        </div>
+        <div class="image-content">
+            <img src="images/image 30.png" alt="Placeholder image">
+        </div>
+    </div>
+
+     <div class="container-2">
+        <h1 class="title">Contact Us</h1>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <div class="form-group submit-container">
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- The Popup Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <p>Successfully submitted! <br> Thank you! Your message has been sent successfully.</p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="ourstory.html">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-list">
+                    <li><a href="shop.html">Water Bottlesr</a></li> 
+                    <li><a href="shop.html">Accessories</a></li>
+                  
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Account</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Tracking Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Refund & Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+
+       
+    </footer>
+     <div class="footer-bottom">
+            <p>&copy; 2025 Ec Filter Bottles. All Rights Reserved.</p>
+        </div>
+     
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contactForm');
+    const modal = document.getElementById('success-modal');
+    const closeBtn = document.querySelector('.close-btn');
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault(); // Prevent the default form submission
+
+        // In a real application, you would send the form data to a server here.
+        // For this example, we just display the modal.
+        
+        // Show the modal
+        modal.style.display = 'block';
+        
+        // Clear form fields
+        form.reset();
+    });
+
+    // Close the modal when the user clicks the close button
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    // Close the modal when the user clicks outside of it
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+});
+    </script>
+      <script src="js/script.js"></script>
+</body>
+</html>
